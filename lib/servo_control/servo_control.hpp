@@ -9,6 +9,16 @@
 #include <ESP32Servo.h>
 #include "../pswd/pswd.h"
 
+#include <Preferences.h>
+#include <strings.h>
+
+// Sensor de corriente
+#include <Wire.h>
+#include <Adafruit_INA219.h>
+
+// Comandos JSON del PC (brazo_pc.py)
+#include <ArduinoJson.h>
+
 // Comandos por wifi
 #include <WiFi.h>
 #include <PubSubClient.h>
@@ -28,6 +38,9 @@ typedef enum {
 
 // Función principal para inicializar los servos y lanzar las tareas de FreeRTOS
 void initServos();
+
+// Sensor de corriente INA219: inicializa el I2C y crea TaskPower
+void power_init();
 
 // Declaración de las tareas
 void TaskServo1(void *pvParameters);
