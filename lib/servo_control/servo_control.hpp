@@ -1,18 +1,33 @@
 #ifndef SERVO_CONTROL_H
 #define SERVO_CONTROL_H
 
+#define VERSION 2
+
+#define NUM_SERVOS 6
+
 #include <Arduino.h>
 #include <ESP32Servo.h>
+#include "../pswd/pswd.h"
+
+#include <Preferences.h>
+#include <strings.h>
+
+// Comandos por wifi
+#include <WiFi.h>
+#include <PubSubClient.h>
 
 // Definición de pines
 typedef enum {
-    pinSM1 = 23, 
-    pinSM2 = 19, 
-    pinSM3 = 18, 
-    pinSM4 = 17, 
-    pinSM5 = 16, 
-    pinSM6 = 14
+    pinSM1 = 19,    // Base
+    pinSM2 = 23,    // Hombro
+    pinSM3 = 18,    // Codo
+    pinSM4 = 17,    // Muñeca
+    pinSM5 = 16,    // Giro
+    pinSM6 = 14     // Pinza
 } Servos_t;
+
+
+
 
 // Función principal para inicializar los servos y lanzar las tareas de FreeRTOS
 void initServos();
@@ -24,5 +39,25 @@ void TaskServo3(void *pvParameters);
 void TaskServo4(void *pvParameters);
 void TaskServo5(void *pvParameters);
 void TaskServo6(void *pvParameters);
+
+#if VERSION == 2
+// Tarea que lee los comandos del puerto serial (ej. "base50", "codo60")
+void TaskSerial(void *pvParameters);
+
+//-----------------------------------------------------
+void wifi_init();
+
+void mqtt_init();
+
+//void mqtt_callback(char* topic, byte* payload, unsigned int length);
+
+void TaskWIFI(void *pvParameters);
+void TaskMQTT(void *pvParameters);
+void mqttCallback(char* topic, byte* payload, unsigned int length);
+
+//-----------------------------------------------------
+
+
+#endif // VERSION == 2
 
 #endif // SERVO_CONTROL_H
